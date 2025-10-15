@@ -1,0 +1,17 @@
+com\plantmonitor\service\ConfigStore.class
+com\plantmonitor\model\Status.class
+com\plantmonitor\gui\PlantMonitorGUI$PlantProfile.class
+com\plantmonitor\model\PlantProfile.class
+com\plantmonitor\MainController$SerialPortItem.class
+com\plantmonitor\MainController.class
+com\plantmonitor\model\Range.class
+com\plantmonitor\model\Status$1.class
+com\plantmonitor\gui\PlantMonitorGUI.class
+com\plantmonitor\service\NotificationService.class
+com\plantmonitor\ui\ManageProfilesDialog.class
+com\plantmonitor\MainApp.class
+com\plantmonitor\service\StatusEvaluator.class
+com\plantmonitor\service\SerialService.class
+com\plantmonitor\model\SensorReading.class
+com\plantmonitor\service\StatusEvaluator$StatusTracker.class
+com\plantmonitor\service\ConfigStore$Config.class

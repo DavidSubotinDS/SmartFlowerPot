@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.plantmonitor.MainController">
+   <top>
+      <!-- Serial Connection Panel -->
+      <VBox styleClass="connection-panel">
+         <HBox spacing="10" styleClass="control-row">
+            <Label text="Serial Port:" />
+            <ComboBox fx:id="serialPortCombo" prefWidth="200" />
+            <Button fx:id="refreshPortsBtn" text="Refresh" />
+            <Button fx:id="connectBtn" text="Connect" />
+            <Button fx:id="simulationBtn" text="Start Simulation" />
+            <Label fx:id="connectionStatus" text="Disconnected" />
+            <CheckBox fx:id="pauseCheckBox" text="Pause" />
+         </HBox>
+      </VBox>
+   </top>
+   
+   <center>
+      <VBox>
+         <!-- Alert Banner -->
+         <VBox fx:id="alertBanner" styleClass="alert-banner">
+            <HBox spacing="10">
+               <Label fx:id="alertMessage" text="Alert message" styleClass="alert-text" />
+               <Button fx:id="dismissAlertBtn" text="×" styleClass="dismiss-button" />
+            </HBox>
+         </VBox>
+         
+         <!-- Main Content -->
+         <BorderPane VBox.vgrow="ALWAYS">
+            <left>
+               <!-- Profile Panel -->
+               <VBox styleClass="profile-panel" prefWidth="250">
+                  <Label text="Plant Profile" styleClass="section-title" />
+                  <ComboBox fx:id="profileCombo" prefWidth="220" />
+                  <Button fx:id="manageProfilesBtn" text="Manage Profiles..." prefWidth="220" />
+                  
+                  <Separator />
+                  
+                  <Label text="Thresholds" styleClass="section-title" />
+                  <Label fx:id="soilRangeLabel" text="Soil: 20% - 40%" styleClass="range-label" />
+                  <Label fx:id="lightRangeLabel" text="Light: 60% - 100%" styleClass="range-label" />
+                  
+                  <Label text="Soil Moisture Range" />
+                  <HBox spacing="5">
+                     <Label text="Min:" />
+                     <Slider fx:id="soilMinSlider" min="0" max="100" value="20" prefWidth="120" />
+                     <Label fx:id="soilMinLabel" text="20%" minWidth="30" />
+                  </HBox>
+                  <HBox spacing="5">
+                     <Label text="Max:" />
+                     <Slider fx:id="soilMaxSlider" min="0" max="100" value="40" prefWidth="120" />
+                     <Label fx:id="soilMaxLabel" text="40%" minWidth="30" />
+                  </HBox>
+                  
+                  <Label text="Light Range" />
+                  <HBox spacing="5">
+                     <Label text="Min:" />
+                     <Slider fx:id="lightMinSlider" min="0" max="100" value="60" prefWidth="120" />
+                     <Label fx:id="lightMinLabel" text="60%" minWidth="30" />
+                  </HBox>
+                  <HBox spacing="5">
+                     <Label text="Max:" />
+                     <Slider fx:id="lightMaxSlider" min="0" max="100" value="100" prefWidth="120" />
+                     <Label fx:id="lightMaxLabel" text="100%" minWidth="30" />
+                  </HBox>
+               </VBox>
+            </left>
+            
+            <center>
+               <!-- Dashboard -->
+               <GridPane styleClass="dashboard" hgap="20" vgap="20">
+                  <!-- Soil Moisture Column -->
+                  <VBox GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="sensor-column">
+                     <Label text="Soil Moisture" styleClass="sensor-title" />
+                     <HBox spacing="10" styleClass="value-row">
+                        <Label fx:id="soilValueLabel" text="0.0%" styleClass="value-label" />
+                        <Label fx:id="soilStatusLabel" text="OK" styleClass="status-label" />
+                     </HBox>
+                     <ProgressBar fx:id="soilProgressBar" prefWidth="200" prefHeight="20" />
+                     <LineChart fx:id="soilChart" prefWidth="300" prefHeight="200" title="Soil History">
+                        <xAxis>
+                           <NumberAxis side="BOTTOM" label="Seconds Ago" />
+                        </xAxis>
+                        <yAxis>
+                           <NumberAxis side="LEFT" label="Moisture %" />
+                        </yAxis>
+                     </LineChart>
+                  </VBox>
+                  
+                  <!-- Light Level Column -->
+                  <VBox GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="sensor-column">
+                     <Label text="Light Level" styleClass="sensor-title" />
+                     <HBox spacing="10" styleClass="value-row">
+                        <Label fx:id="lightValueLabel" text="0.0%" styleClass="value-label" />
+                        <Label fx:id="lightStatusLabel" text="OK" styleClass="status-label" />
+                     </HBox>
+                     <ProgressBar fx:id="lightProgressBar" prefWidth="200" prefHeight="20" />
+                     <LineChart fx:id="lightChart" prefWidth="300" prefHeight="200" title="Light History">
+                        <xAxis>
+                           <NumberAxis side="BOTTOM" label="Seconds Ago" />
+                        </xAxis>
+                        <yAxis>
+                           <NumberAxis side="LEFT" label="Light %" />
+                        </yAxis>
+                     </LineChart>
+                  </VBox>
+               </GridPane>
+            </center>
+         </BorderPane>
+      </VBox>
+   </center>
+</BorderPane>
