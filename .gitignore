@@ -1,0 +1,72 @@
+# Compiled Java classes
+*.class
+
+# Package Files
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Virtual machine crash logs
+hs_err_pid*
+replay_pid*
+
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# IDE files
+.vscode/
+.idea/
+*.iws
+*.iml
+*.ipr
+.classpath
+.project
+.settings/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Sensor data files (generated at runtime)
+sensor_data.txt
+esp32_output.txt
+
+# PlatformIO
+.pio/
+.vscode/
+lib/
+.clang_complete
+.gcc-flags.json
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# Windows
+*.lnk
+
+# Office documents (not needed in code repo)
+*.docx
+*.pdf
+*.doc
+*.ppt
+*.pptx

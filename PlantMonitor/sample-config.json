@@ -1,0 +1,45 @@
+{
+  "profiles" : [ {
+    "name" : "Succulent",
+    "soilOk" : {
+      "min" : 20.0,
+      "max" : 40.0
+    },
+    "lightOk" : {
+      "min" : 60.0,
+      "max" : 100.0
+    }
+  }, {
+    "name" : "Basil",
+    "soilOk" : {
+      "min" : 45.0,
+      "max" : 70.0
+    },
+    "lightOk" : {
+      "min" : 50.0,
+      "max" : 90.0
+    }
+  }, {
+    "name" : "Ficus",
+    "soilOk" : {
+      "min" : 35.0,
+      "max" : 60.0
+    },
+    "lightOk" : {
+      "min" : 40.0,
+      "max" : 80.0
+    }
+  }, {
+    "name" : "Tomato",
+    "soilOk" : {
+      "min" : 50.0,
+      "max" : 75.0
+    },
+    "lightOk" : {
+      "min" : 70.0,
+      "max" : 100.0
+    }
+  } ],
+  "lastSelectedProfile" : "Succulent",
+  "lastUsedSerialPort" : null
+}
